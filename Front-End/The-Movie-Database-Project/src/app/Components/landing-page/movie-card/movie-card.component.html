@@ -1,0 +1,42 @@
+<div class="card">
+    <a (click)="modalService.open('movie-details' + movieIndex)"><img src="https://image.tmdb.org/t/p/w300{{movie.poster_path}}" alt=""></a>
+    <div class="info">
+        <div class="card-header">
+            {{movie.title}}
+        </div>
+        <hr>
+        <div class="release-date">
+            <i class="fa fa-calendar" aria-hidden="true">&nbsp;</i> <strong>{{movie.release_date}}</strong><br>
+        </div>
+        <div class="card-buttons-group">
+            <button *ngIf="!movieIsLiked" (click)="addToFavourites(movie.id)" class="button add-to-favourites"><i class="fa fa-thumbs-o-up" aria-hidden="true">&nbsp;</i> Like</button>
+            <button *ngIf="movieIsLiked" (click)="removeFromFavourites(movie)" class="button add-to-favourites"><i class="fa fa-thumbs-o-down" aria-hidden="true">&nbsp;</i> UnLike</button>
+        </div>
+    </div>
+</div>
+
+<jw-modal id="movie-details{{movieIndex}}">
+  <div class="header-row">
+    <div class="header">
+      {{movie.title}}
+    </div>
+    <button class="close" (click)="modalService.close('movie-details' + movieIndex)">
+      <img src="../../../../assets/icons/close.svg" alt="">
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="movie-deails-body">
+      <img src="https://image.tmdb.org/t/p/w300{{movie.poster_path}}" alt="">
+      <hr>
+      <h3>Overview</h3>
+      <small>{{movie.overview}}</small>
+    </div>
+    <br>
+  </div>
+  <div class="modal-body">
+    <div class="bottom-buttons">
+      <button type="button" class="button close-button" (click)="onOut()">Close</button>
+    </div>
+  </div>
+</jw-modal>
+

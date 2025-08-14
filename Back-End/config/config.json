@@ -1,0 +1,49 @@
+{
+  "development": {
+    "username": "postgres",
+    "password": "<Developers2021#>",
+    "database": "postgres",
+    "host": "db.hkqgnaehbaqskyzrywtc.supabase.co",
+    "dialect": "postgres",
+    "port": 5432,
+    "pool": {
+      "max": 5,
+      "min": 0,
+      "acquire": 30000,
+      "idle": 10000
+    },
+    "dialectOptions": {
+      "ssl": {
+        "require": false,
+        "rejectUnauthorized": false
+      }
+    }
+  },
+  "test": {
+    "username": "root",
+    "password": null,
+    "database": "database_test",
+    "host": "127.0.0.1",
+    "dialect": "mysql"
+  },
+  "production": {
+    "username": "postgres",
+    "password": "<Developers2021#>",
+    "database": "postgres",
+    "host": "db.hkqgnaehbaqskyzrywtc.supabase.co",
+    "dialect": "postgres",
+    "port": 5432,
+    "pool": {
+      "max": 5,
+      "min": 0,
+      "acquire": 30000,
+      "idle": 10000
+    },
+    "dialectOptions": {
+      "ssl": {
+        "require": false,
+        "rejectUnauthorized": false
+      }
+    }
+  }
+}
